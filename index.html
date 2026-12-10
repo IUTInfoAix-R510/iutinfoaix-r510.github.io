@@ -5,161 +5,346 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R5.Real.10 · Nouveaux paradigmes de base de données</title>
 <meta name="description" content="Page d'accueil de la ressource R5.Real.10 du BUT Informatique (IUT d'Aix-Marseille) : syllabus, points cours, énoncés des TP, projet.">
+<link rel="preload" href="polices/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: "Space Grotesk"; src: url("polices/space-grotesk.woff2") format("woff2");
+               font-weight: 500 700; font-display: swap; }
+  @font-face { font-family: "Figtree"; src: url("polices/figtree.woff2") format("woff2");
+               font-weight: 400 700; font-display: swap; }
   :root {
-    --vert-mongo: #00684a; --vert: #13aa52; --bleu: #4a90d9; --bleu-fonce: #2f6db0;
-    --orange: #e8a838; --orange-fonce: #9a6400; --violet: #8e44ad; --nuit: #2c3e50; --gris: #5c6c75;
-    --pastel-vert: #e3f4ee; --pastel-bleu: #eaf2fb; --pastel-orange: #fff8e1; --pastel-violet: #ede5f7;
-    --pastel-gris: #f0f4f8; --filet: #d9e1e8;
+    --bleu: #1f63de; --bleu-fonce: #174ead; --bleu-pale: #eaf1fd; --jaune: #ffff85; --encre: #1d1d1b;
+    --texte: #3d3d3a; --doux: #6b6b66; --filet: #e2e4e8; --fond-carte: #f6f7f9;
+    --titre: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --corps: "Figtree", -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--nuit);
-         background: var(--pastel-gris); line-height: 1.5; }
-  a { color: var(--bleu-fonce); }
-  a:hover { color: var(--vert-mongo); }
-  header { background: var(--nuit); color: #fff; padding: 2.2rem 1.25rem 2rem; }
-  header .contenu { max-width: 68rem; margin: 0 auto; }
-  header p { margin: .2rem 0; color: #cfd8dc; }
-  header h1 { margin: .4rem 0 .6rem; font-size: clamp(1.5rem, 3.5vw, 2.2rem); line-height: 1.2; }
-  header .code { display: inline-block; background: var(--vert); color: #fff; font-weight: 700; padding: .1rem .55rem;
-                 border-radius: .3rem; font-size: .9rem; letter-spacing: .02em; }
-  main { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
-  h2 { font-size: 1.3rem; margin: 2.2rem 0 .8rem; padding-bottom: .3rem; border-bottom: 3px solid var(--vert-mongo); }
-  .acces { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: .9rem; }
-  .carte { background: #fff; border: 1px solid var(--filet); border-left: 5px solid var(--c, var(--bleu));
-           border-radius: .5rem; padding: .9rem 1rem; text-decoration: none; color: inherit; display: block; }
-  a.carte:hover { box-shadow: 0 2px 10px rgba(44, 62, 80, .15); color: inherit; }
-  a.carte:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
-  .carte strong { display: block; font-size: 1.05rem; margin-bottom: .2rem; }
-  .carte span { color: var(--gris); font-size: .92rem; }
-  .tableau { overflow-x: auto; background: #fff; border: 1px solid var(--filet); border-radius: .5rem; }
-  table { border-collapse: collapse; width: 100%; min-width: 50rem; font-size: .94rem; }
-  td.date { white-space: nowrap; }
-  th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--filet); vertical-align: top; }
-  th { background: var(--pastel-vert); color: var(--vert-mongo); font-weight: 700; white-space: nowrap; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--corps); color: var(--texte); background: #fff; line-height: 1.6;
+         font-size: 1.0625rem; -webkit-font-smoothing: antialiased; }
+  a { color: var(--bleu); text-underline-offset: .18em; }
+  a:hover { color: var(--bleu-fonce); }
+  a:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; border-radius: 2px; }
+  h1, h2, h3 { font-family: var(--titre); color: var(--encre); letter-spacing: -.02em; line-height: 1.15; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em;
+         background: var(--fond-carte); border: 1px solid var(--filet); border-radius: 4px; padding: .05em .35em; }
+  .page { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Barre de navigation */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--filet);
+         backdrop-filter: blur(6px); }
+  .nav .page { display: flex; align-items: center; gap: 1.6rem; height: 3.75rem; }
+  .marque { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--encre);
+            font-family: var(--titre); font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+  .marque b { background: var(--bleu); color: #fff; font-size: .8rem; padding: .3rem .45rem; line-height: 1; letter-spacing: .02em; }
+  .nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { color: var(--encre); text-decoration: none; font-size: .98rem; }
+  .nav ul a:hover { color: var(--bleu); }
+  .nav .droite { margin-left: auto; }
+  .externe::after { content: "↗"; font-size: .8em; margin-left: .2em; color: var(--doux); }
+
+  /* En-tête */
+  .tete { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3.5rem; align-items: center; padding: 4.5rem 0 3.5rem; }
+  .sur-titre { font-size: .95rem; color: var(--doux); margin: 0 0 1rem; }
+  .tete h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); margin: 0 0 1.2rem; font-weight: 700; }
+  .tete p.chapo { font-size: 1.18rem; margin: 0 0 2rem; max-width: 36rem; }
+  .tete p.chapo strong { color: var(--encre); }
+  .boutons { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .bouton { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; text-decoration: none;
+            padding: .75rem 1.3rem; border-radius: 6px; border: 1.5px solid var(--bleu); font-size: 1rem; }
+  .bouton.plein { background: var(--bleu); color: #fff; }
+  .bouton.plein:hover { background: var(--bleu-fonce); border-color: var(--bleu-fonce); color: #fff; }
+  .bouton.vide { color: var(--encre); border-color: var(--filet); background: #fff; }
+  .bouton.vide:hover { border-color: var(--bleu); color: var(--bleu); }
+  .pastilles { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+  .pastilles span { border: 1px solid var(--filet); border-radius: 999px; padding: .2rem .8rem; font-size: .88rem;
+                    font-weight: 600; color: var(--encre); }
+
+  .semaine { background: var(--jaune); padding: 2rem 2rem 1.6rem; }
+  .semaine .etiquette { font-family: var(--titre); font-weight: 700; font-size: .82rem; text-transform: uppercase;
+                        letter-spacing: .08em; color: var(--encre); margin: 0; }
+  .semaine h2 { font-size: 1.7rem; margin: .4rem 0 1.1rem; font-weight: 600; }
+  .semaine ul { list-style: none; margin: 0; padding: 0; }
+  .semaine li { padding: .65rem 0; border-top: 1px solid rgba(29,29,27,.18); }
+  .semaine li b { font-family: var(--titre); color: var(--encre); margin-right: .4rem; }
+  .semaine li a { color: var(--encre); font-weight: 600; }
+  .semaine .apres { font-size: .9rem; margin: 1rem 0 0; color: var(--encre); }
+
+  /* Sections */
+  section { padding: 2.5rem 0; }
+  .titre-section { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .4rem; }
+  .titre-section h2 { font-size: 1.85rem; margin: 0; font-weight: 600; }
+  .titre-section a { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .intro { margin: 0 0 1.6rem; color: var(--doux); }
+
+  /* Cartes des travaux */
+  .travaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1.25rem; }
+  .carte { border: 1px solid var(--filet); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+  .carte .visuel { background: var(--bleu-pale); padding: 1.4rem 1.4rem 1.2rem; display: flex; justify-content: space-between;
+                   align-items: flex-end; min-height: 7.5rem; }
+  .carte .visuel .num { font-family: var(--titre); font-weight: 700; font-size: 3.4rem; line-height: .9; color: var(--bleu); letter-spacing: -.04em; }
+  .carte .visuel .techno { font-family: var(--titre); font-weight: 600; font-size: .9rem; color: var(--bleu-fonce); text-align: right; }
+  .carte.projet .visuel { background: var(--jaune); }
+  @media (min-width: 1100px) { .carte.projet { grid-column: span 2; } }
+  .carte.projet .visuel .num, .carte.projet .visuel .techno { color: var(--encre); }
+  .carte .corps { padding: 1.2rem 1.4rem 1.3rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
+  .carte .entete { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; }
+  .carte h3 { margin: 0; font-size: 1.2rem; font-weight: 600; }
+  .carte h3 a { text-decoration: none; color: var(--bleu); }
+  .carte h3 a::after { content: " →"; }
+  .carte h3 a:hover { text-decoration: underline; }
+  .carte .quand { font-size: .85rem; color: var(--doux); white-space: nowrap; }
+  .carte p { margin: 0; font-size: .98rem; }
+  .carte .echeance { font-size: .9rem; color: var(--encre); }
+  .carte .echeance strong { font-weight: 600; }
+  .carte .liens { margin-top: auto; padding-top: .5rem; font-size: .94rem; }
+  .carte .liens a { color: var(--texte); }
+  .carte .liens a:hover { color: var(--bleu); }
+  .carte .liens a + a::before { content: "·"; display: inline-block; margin: 0 .45rem; color: var(--doux); }
+  .carte .liens a.accepter { color: var(--bleu); font-weight: 600; }
+
+  /* Étapes */
+  .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; counter-reset: etape; }
+  .etape { border: 1px solid var(--filet); border-radius: 8px; padding: 1.3rem 1.4rem; counter-increment: etape; }
+  .etape::before { content: counter(etape); display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem;
+                   border-radius: 50%; background: var(--bleu); color: #fff; font-family: var(--titre); font-weight: 700; margin-bottom: .8rem; }
+  .etape h3 { margin: 0 0 .4rem; font-size: 1.12rem; font-weight: 600; }
+  .etape p { margin: 0; font-size: .98rem; }
+  .equipes .etape::before { background: var(--encre); }
+  .equipes { background: var(--jaune); padding: 2rem; margin-top: .4rem; }
+  .equipes .etape { background: #fff; border-color: transparent; }
+  .equipes > p { margin: 0 0 1.3rem; color: var(--encre); }
+
+  /* Calendrier */
+  .tableau { overflow-x: auto; border: 1px solid var(--filet); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: .97rem; }
+  th, td { text-align: left; padding: .7rem 1rem; border-bottom: 1px solid var(--filet); }
+  th { font-family: var(--titre); font-weight: 600; color: var(--encre); background: var(--fond-carte); font-size: .9rem; }
   tr:last-child td { border-bottom: 0; }
-  td.sem { white-space: nowrap; color: var(--gris); }
-  td.seance { font-weight: 700; white-space: nowrap; }
-  .etiquette { display: inline-block; font-size: .78rem; font-weight: 700; padding: .05rem .45rem; border-radius: .25rem;
-               margin-right: .3rem; }
-  .mongo { background: var(--pastel-vert); color: var(--vert-mongo); }
-  .neo4j { background: var(--pastel-bleu); color: var(--bleu-fonce); }
-  .projet { background: var(--pastel-violet); color: var(--violet); }
-  .liens a { white-space: nowrap; }
-  .liens a + a::before { content: "·"; color: var(--gris); margin: 0 .4rem; display: inline-block; }
-  .note { background: var(--pastel-orange); border-left: 5px solid var(--orange); border-radius: .5rem;
-          padding: .8rem 1rem; margin: 1rem 0; }
-  .note strong { color: var(--orange-fonce); }
-  ul.sobre { padding-left: 1.2rem; margin: .4rem 0; }
-  ul.sobre li { margin: .25rem 0; }
-  footer { border-top: 1px solid var(--filet); color: var(--gris); font-size: .88rem; padding: 1.2rem 1.25rem 2rem;
-           max-width: 68rem; margin: 0 auto; }
+  td.sem { white-space: nowrap; color: var(--doux); vertical-align: top; }
+  td b { font-family: var(--titre); color: var(--encre); }
+  tr.courante td:not(.sem) { background: #fffff0; }
+
+  footer { border-top: 1px solid var(--filet); margin-top: 2.5rem; padding: 2rem 0 3rem; font-size: .95rem; color: var(--doux); }
+  footer .page { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  footer h3 { font-size: 1rem; margin: 0 0 .5rem; font-weight: 600; }
+  footer ul { list-style: none; margin: 0; padding: 0; }
+  footer li { margin: .2rem 0; }
+
+  @media (max-width: 860px) {
+    .nav ul.principal, .nav ul.droite { display: none; }
+    .tete { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 0 1.5rem; }
+    .etapes { grid-template-columns: 1fr; }
+    footer .page { grid-template-columns: 1fr; }
+    .equipes { padding: 1.3rem; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="contenu">
-    <p><span class="code">R5.Real.10</span> &nbsp;BUT Informatique · 3<sup>e</sup> année · IUT d'Aix-Marseille · 2026-2027</p>
-    <h1>Nouveaux paradigmes de base de données</h1>
-    <p>Modèle document avec MongoDB, modèle graphe avec Neo4j, puis un projet d'application Java en équipe.
-       Tout ce qu'il faut pour suivre le module est accessible depuis cette page.</p>
+<nav class="nav" aria-label="Navigation principale">
+  <div class="page">
+    <a class="marque" href="./"><b>R5.10</b>Nouveaux paradigmes de BD</a>
+    <ul class="principal">
+      <li><a href="syllabus/">Syllabus</a></li>
+      <li><a href="cours/">Points cours</a></li>
+      <li><a href="#travaux">TP et projet</a></li>
+      <li><a href="#calendrier">Calendrier</a></li>
+    </ul>
+    <ul class="droite">
+      <li><a class="externe" href="https://classroom50.org/">Classroom 50</a></li>
+      <li><a class="externe" href="https://github.com/IUTInfoAix-R510">GitHub</a></li>
+    </ul>
   </div>
-</header>
+</nav>
 
 <main>
-  <section aria-labelledby="t-acces">
-    <h2 id="t-acces">Accès rapide</h2>
-    <div class="acces">
-      <a class="carte" style="--c: var(--vert-mongo)" href="syllabus/">
-        <strong>📘 Syllabus</strong><span>Calendrier, évaluation, règles, liens d'acceptation des TP et du projet</span></a>
-      <a class="carte" style="--c: var(--bleu)" href="cours/">
-        <strong>🎓 Points cours</strong><span>Les diapositives de début de séance, en HTML et en PDF</span></a>
-      <a class="carte" style="--c: var(--violet)" href="projet/">
-        <strong>🧭 Énoncé du projet</strong><span>Carte des quêtes, missions, guides</span></a>
-      <a class="carte" style="--c: var(--orange)" href="grand-tableau/">
-        <strong>📊 Grand Tableau</strong><span>Avancement des équipes du projet, mis à jour chaque jour</span></a>
-      <a class="carte" style="--c: var(--nuit)" href="https://classroom50.org/">
-        <strong>🏫 Classroom 50</strong><span>Vos devoirs (classe <code>r510</code> de <code>IUTInfoAix-R510-2026</code>)</span></a>
-      <a class="carte" style="--c: var(--gris)" href="https://github.com/codespaces">
-        <strong>💻 Mes codespaces</strong><span>Rouvrir l'environnement de travail d'un TP ou du projet</span></a>
-    </div>
-  </section>
+  <div class="page">
+    <header class="tete">
+      <div>
+        <p class="sur-titre">R5.Real.10 · BUT Informatique 3<sup>e</sup> année · IUT d'Aix-Marseille · 2026-2027</p>
+        <h1>Nouveaux paradigmes de base de données</h1>
+        <p class="chapo">Le <strong>modèle document</strong> avec MongoDB, le <strong>modèle graphe</strong> avec Neo4j,
+          puis une <strong>application Java</strong> construite en équipe. Tout se fait dans un codespace : rien à installer.</p>
+        <div class="boutons">
+          <a class="bouton plein" href="syllabus/">Lire le syllabus <span aria-hidden="true">→</span></a>
+          <a class="bouton vide" href="cours/">Points cours</a>
+        </div>
+        <div class="pastilles" aria-label="Technologies">
+          <span>MongoDB 9.0</span><span>Neo4j · Cypher</span><span>Java 25 · Javalin</span><span>MCP</span><span>Codespaces</span>
+        </div>
+      </div>
 
-  <section aria-labelledby="t-travaux">
-    <h2 id="t-travaux">Séances et travaux</h2>
-    <p>Huit séances de 4 h, du 23 novembre au 17 décembre 2026. Les jours et horaires de chaque groupe sont dans ADE.</p>
-    <div class="tableau">
-      <table>
-        <thead>
-          <tr><th scope="col">Semaine</th><th scope="col">Séance</th><th scope="col">Contenu</th><th scope="col">Liens</th><th scope="col">Date limite</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="sem" rowspan="2">23/11</td><td class="seance">S1</td>
-            <td rowspan="2"><span class="etiquette mongo">TP1</span>MongoDB : documents, CRUD, documents imbriqués, initiation à l'agrégation</td>
-            <td class="liens" rowspan="2"><a href="tp1/">Énoncé</a><a href="cours/s1-ressource-et-mongodb.html">Cours S1</a><a href="cours/s2-imbrication-tableaux-agregation.html">Cours S2</a><a href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp1/accept">Accepter</a></td>
-            <td class="date" rowspan="2">mer. 9/12, 8 h</td>
-          </tr>
-          <tr><td class="seance">S2</td></tr>
-          <tr>
-            <td class="sem" rowspan="2">30/11</td><td class="seance">S3</td>
-            <td><span class="etiquette mongo">TP2</span>MongoDB : requêtes avancées, pipeline d'agrégation, index, géospatial, pilote Java</td>
-            <td class="liens"><a href="tp2/">Énoncé</a><a href="cours/s3-requetes-avancees-agregation-index.html">Cours S3</a><a href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp2/accept">Accepter</a></td>
-            <td class="date">dim. 13/12, 23 h 59</td>
-          </tr>
-          <tr>
-            <td class="seance">S4</td>
-            <td><span class="etiquette mongo">TP3</span>MongoDB : modéliser à partir des requêtes, patterns de conception, séries temporelles, validation</td>
-            <td class="liens"><a href="tp3/">Énoncé</a><a href="cours/s4-modelisation-patterns.html">Cours S4</a><a href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp3/accept">Accepter</a></td>
-            <td class="date">dim. 20/12, 23 h 59</td>
-          </tr>
-          <tr>
-            <td class="sem" rowspan="2">7/12</td><td class="seance">S5</td>
-            <td><span class="etiquette neo4j">TP4</span>Neo4j : du relationnel au graphe, Cypher, chemins, recommandation</td>
-            <td class="liens"><a href="tp4/">Énoncé</a><a href="cours/s5-graphe-neo4j-cypher.html">Cours S5</a><a href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp4/accept">Accepter</a></td>
-            <td class="date">dim. 20/12, 23 h 59</td>
-          </tr>
-          <tr>
-            <td class="seance">S6</td>
-            <td rowspan="3"><span class="etiquette projet">Projet</span>Application en équipe : Java, Javalin, MongoDB, outils MCP ; bonus Neo4j. S6 : lancement ; S7 : point d'étape ; S8 : questions individuelles</td>
-            <td class="liens" rowspan="3"><a href="projet/">Énoncé</a><a href="cours/s6-lancement-projet.html">Cours S6</a><a href="cours/s7-point-etape-projet.html">Cours S7</a><a href="cours/s8-questions-individuelles.html">Cours S8</a><a href="grand-tableau/">Grand Tableau</a><a href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/projet/accept">Accepter</a></td>
-            <td class="date" rowspan="3">dim. 3/01/2027, 23 h 59</td>
-          </tr>
-          <tr><td class="sem" rowspan="2">14/12</td><td class="seance">S7</td></tr>
-          <tr><td class="seance">S8</td></tr>
-        </tbody>
-      </table>
-    </div>
+      <aside class="semaine" aria-labelledby="t-semaine">
+        <p class="etiquette" id="semaine-etiquette">Cette semaine</p>
+        <h2 id="t-semaine">Semaine du 7/12</h2>
+        <ul id="semaine-liste">
+          <li><b>S5</b><a href="tp4/">TP4 : Neo4j et Cypher</a></li>
+          <li><b>S6</b><a href="projet/">Projet : lancement</a></li>
+        </ul>
+        <p class="apres" id="semaine-apres">Les jours et horaires de votre groupe sont dans ADE.</p>
+      </aside>
+    </header>
+  </div>
 
-    <div class="note">
-      <strong>Projet : formez votre équipe.</strong> Trois personnes, exceptionnellement quatre, toutes du même groupe.
-      Un membre ouvre le lien « Accepter » du projet et crée l'équipe (<em>Create group</em>) ; les autres la rejoignent
-      depuis le même lien (<em>Join a group</em>). Le détail est dans le <a href="syllabus/#projet-s6-s8">syllabus</a>.
-    </div>
-  </section>
+  <div class="page">
+    <section id="travaux" aria-labelledby="t-travaux">
+      <div class="titre-section">
+        <h2 id="t-travaux">Les TP et le projet</h2>
+        <a href="syllabus/#-évaluations">Évaluation →</a>
+      </div>
+      <p class="intro">Chaque séance commence par l'énoncé en ligne : il explique comment accepter le devoir et ouvrir votre codespace.</p>
 
-  <section aria-labelledby="t-travailler">
-    <h2 id="t-travailler">Travailler et rendre</h2>
-    <ul class="sobre">
-      <li>Chaque séance commence par l'énoncé en ligne du TP : il explique comment accepter le devoir et ouvrir votre codespace. Vous n'avez rien à installer.</li>
-      <li>Accepter un TP crée votre dépôt personnel privé dans l'organisation <a href="https://github.com/IUTInfoAix-R510-2026">IUTInfoAix-R510-2026</a>. Ne le renommez jamais.</li>
-      <li>Dans le terminal du codespace : <code>r510-verifier</code> pour faire passer le correcteur automatique, <code>r510-sauver</code> pour sauvegarder sur GitHub, <code>r510-rendre</code> pour rendre.</li>
-      <li>Les modalités d'évaluation, le barème et les règles sur l'usage de l'IA sont dans le <a href="syllabus/">syllabus</a>.</li>
-    </ul>
-  </section>
+      <div class="travaux">
+        <article class="carte">
+          <div class="visuel"><span class="num">TP1</span><span class="techno">MongoDB</span></div>
+          <div class="corps">
+            <div class="entete"><h3><a href="tp1/">Documents et CRUD</a></h3><span class="quand">S1-S2 · 8 h</span></div>
+            <p>Documents, insertion, lecture, mise à jour, suppression, documents imbriqués et premiers pipelines d'agrégation.</p>
+            <p class="echeance">Date limite : <strong>mer. 9/12, 8 h</strong></p>
+            <p class="liens"><a href="cours/s1-ressource-et-mongodb.html">Cours S1</a><a href="cours/s2-imbrication-tableaux-agregation.html">Cours S2</a><a class="accepter" href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp1/accept">Accepter</a></p>
+          </div>
+        </article>
 
-  <section aria-labelledby="t-equipe">
-    <h2 id="t-equipe">Équipe pédagogique</h2>
-    <ul class="sobre">
-      <li><a href="mailto:sebastien.nedjar@univ-amu.fr">Sébastien Nedjar</a> : responsable du module, groupe GA1</li>
-      <li><a href="mailto:leila.SAKLI@univ-amu.fr">Leïla Sakli Miled</a> : groupe GA2</li>
-    </ul>
-  </section>
+        <article class="carte">
+          <div class="visuel"><span class="num">TP2</span><span class="techno">MongoDB<br>pilote Java</span></div>
+          <div class="corps">
+            <div class="entete"><h3><a href="tp2/">Requêtes avancées</a></h3><span class="quand">S3 · 4 h</span></div>
+            <p>Fenêtres, pipeline d'agrégation, index et règle ESR, géospatial, puis des requêtes servies en Java.</p>
+            <p class="echeance">Date limite : <strong>dim. 13/12, 23 h 59</strong></p>
+            <p class="liens"><a href="cours/s3-requetes-avancees-agregation-index.html">Cours S3</a><a class="accepter" href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp2/accept">Accepter</a></p>
+          </div>
+        </article>
+
+        <article class="carte">
+          <div class="visuel"><span class="num">TP3</span><span class="techno">MongoDB<br>pilote Java</span></div>
+          <div class="corps">
+            <div class="entete"><h3><a href="tp3/">Modéliser</a></h3><span class="quand">S4 · 4 h</span></div>
+            <p>Modéliser à partir des requêtes, patterns de conception, séries temporelles, TTL et validation par schéma.</p>
+            <p class="echeance">Date limite : <strong>dim. 20/12, 23 h 59</strong></p>
+            <p class="liens"><a href="cours/s4-modelisation-patterns.html">Cours S4</a><a class="accepter" href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp3/accept">Accepter</a></p>
+          </div>
+        </article>
+
+        <article class="carte">
+          <div class="visuel"><span class="num">TP4</span><span class="techno">Neo4j<br>Cypher</span></div>
+          <div class="corps">
+            <div class="entete"><h3><a href="tp4/">Du relationnel au graphe</a></h3><span class="quand">S5 · 4 h</span></div>
+            <p>Modèle graphe, requêtes Cypher, chemins et recommandation, sur un registre de paquets logiciels.</p>
+            <p class="echeance">Date limite : <strong>dim. 20/12, 23 h 59</strong></p>
+            <p class="liens"><a href="cours/s5-graphe-neo4j-cypher.html">Cours S5</a><a class="accepter" href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp4/accept">Accepter</a></p>
+          </div>
+        </article>
+
+        <article class="carte projet">
+          <div class="visuel"><span class="num">Projet</span><span class="techno">Java · Javalin<br>MongoDB · MCP</span></div>
+          <div class="corps">
+            <div class="entete"><h3><a href="projet/">Application en équipe</a></h3><span class="quand">S6-S8 · 12 h</span></div>
+            <p>Une application Java, ses routes, son tableau de bord et ses outils MCP ; un module Neo4j en bonus.</p>
+            <p class="echeance">Date limite : <strong>dim. 3/01/2027, 23 h 59</strong></p>
+            <p class="liens"><a href="cours/s6-lancement-projet.html">Cours S6</a><a href="cours/s7-point-etape-projet.html">S7</a><a href="cours/s8-questions-individuelles.html">S8</a><a href="grand-tableau/">Grand Tableau</a><a class="accepter" href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/projet/accept">Accepter</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-equipes">
+      <div class="titre-section"><h2 id="t-equipes">Former son équipe de projet</h2>
+        <a href="syllabus/#projet-s6-s8">Règles du projet →</a></div>
+      <div class="equipes">
+        <p>Trois personnes, exceptionnellement quatre, toutes du même groupe (GA1 ou GA2). Tout part du lien « Accepter » du projet.</p>
+        <div class="etapes">
+          <div class="etape"><h3>Un membre crée l'équipe</h3><p>Il ouvre le lien, choisit <em>Create group</em>, donne un nom s'il le souhaite, puis accepte. Le dépôt de l'équipe est créé.</p></div>
+          <div class="etape"><h3>Les autres demandent à la rejoindre</h3><p>Même lien, liste <em>Join a group</em>, puis <em>Ask to join</em> et <em>Request to join</em> sur GitHub.</p></div>
+          <div class="etape"><h3>L'équipe accepte, puis chacun accepte</h3><p>Un membre valide la demande ; le nouveau membre revient sur le lien et accepte le projet.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-codespace">
+      <div class="titre-section"><h2 id="t-codespace">Travailler et rendre</h2>
+        <a href="syllabus/#environnement-technique">Environnement technique →</a></div>
+      <p class="intro">Votre dépôt est privé, dans l'organisation <a href="https://github.com/IUTInfoAix-R510-2026">IUTInfoAix-R510-2026</a>. Ne le renommez jamais.</p>
+      <div class="etapes">
+        <div class="etape"><h3>Accepter le devoir</h3><p>Le lien « Accepter » crée votre dépôt personnel, ou celui de l'équipe pour le projet.</p></div>
+        <div class="etape"><h3>Ouvrir le codespace</h3><p>Tout y est installé. Pour le retrouver plus tard : <a class="externe" href="https://github.com/codespaces">mes codespaces</a>.</p></div>
+        <div class="etape"><h3>Vérifier, sauver, rendre</h3><p><code>r510-verifier</code> lance le correcteur automatique, <code>r510-sauver</code> sauvegarde sur GitHub, <code>r510-rendre</code> rend le travail.</p></div>
+      </div>
+    </section>
+
+    <section id="calendrier" aria-labelledby="t-calendrier">
+      <div class="titre-section"><h2 id="t-calendrier">Calendrier</h2></div>
+      <p class="intro">Huit séances de 4 h, du 23 novembre au 17 décembre 2026. Jours et horaires de chaque groupe : ADE.</p>
+      <div class="tableau">
+        <table>
+          <thead><tr><th scope="col">Semaine</th><th scope="col">Séance</th><th scope="col">Contenu</th></tr></thead>
+          <tbody>
+            <tr data-debut="2026-11-23"><td class="sem" rowspan="2">23/11</td><td><b>S1</b></td><td><a href="tp1/">TP1</a> · MongoDB, documents et CRUD</td></tr>
+            <tr data-debut="2026-11-23"><td><b>S2</b></td><td><a href="tp1/">TP1</a> · documents imbriqués, tableaux, initiation à l'agrégation</td></tr>
+            <tr data-debut="2026-11-30"><td class="sem" rowspan="2">30/11</td><td><b>S3</b></td><td><a href="tp2/">TP2</a> · requêtes avancées, agrégation, index, géospatial</td></tr>
+            <tr data-debut="2026-11-30"><td><b>S4</b></td><td><a href="tp3/">TP3</a> · modélisation, patterns, séries temporelles, validation</td></tr>
+            <tr data-debut="2026-12-07"><td class="sem" rowspan="2">7/12</td><td><b>S5</b></td><td><a href="tp4/">TP4</a> · Neo4j, du relationnel au graphe, Cypher</td></tr>
+            <tr data-debut="2026-12-07"><td><b>S6</b></td><td><a href="projet/">Projet</a> · lancement, missions P1 à P3</td></tr>
+            <tr data-debut="2026-12-14"><td class="sem" rowspan="2">14/12</td><td><b>S7</b></td><td><a href="projet/">Projet</a> · missions P4 à P7, module graphe en bonus</td></tr>
+            <tr data-debut="2026-12-14"><td><b>S8</b></td><td><a href="projet/">Projet</a> · finalisation et questions individuelles</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 </main>
 
 <footer>
-  Sources des supports : organisation GitHub <a href="https://github.com/IUTInfoAix-R510">IUTInfoAix-R510</a>.
-  Les énoncés des TP font foi pour les consignes ; le syllabus fait foi pour l'évaluation.
+  <div class="page">
+    <div>
+      <h3>Équipe pédagogique</h3>
+      <ul>
+        <li><a href="mailto:sebastien.nedjar@univ-amu.fr">Sébastien Nedjar</a>, responsable du module, groupe GA1</li>
+        <li><a href="mailto:leila.SAKLI@univ-amu.fr">Leïla Sakli Miled</a>, groupe GA2</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Sources</h3>
+      <p style="margin:0">Les supports sont dans l'organisation <a href="https://github.com/IUTInfoAix-R510">IUTInfoAix-R510</a>,
+        les devoirs sur <a href="https://classroom50.org/">Classroom 50</a>.
+        Les énoncés font foi pour les consignes, le <a href="syllabus/">syllabus</a> pour l'évaluation.</p>
+    </div>
+  </div>
 </footer>
+
+<script>
+  // Encart « Cette semaine » et ligne du calendrier, d'après la date du jour à Paris.
+  // Sans JavaScript, le HTML affiche la semaine du 7/12.
+  (function () {
+    const semaines = [
+      { debut: "2026-11-23", titre: "Semaine du 23/11", items: [["S1", "tp1/", "TP1 : documents et CRUD"], ["S2", "tp1/", "TP1 : imbrication et agrégation"]] },
+      { debut: "2026-11-30", titre: "Semaine du 30/11", items: [["S3", "tp2/", "TP2 : requêtes avancées"], ["S4", "tp3/", "TP3 : modéliser"]] },
+      { debut: "2026-12-07", titre: "Semaine du 7/12", items: [["S5", "tp4/", "TP4 : Neo4j et Cypher"], ["S6", "projet/", "Projet : lancement"]] },
+      { debut: "2026-12-14", titre: "Semaine du 14/12", items: [["S7", "projet/", "Projet : point d'étape"], ["S8", "projet/", "Projet : questions individuelles"]] },
+    ];
+    const jour = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+    const etiquette = document.getElementById("semaine-etiquette");
+    const titre = document.getElementById("t-semaine");
+    const liste = document.getElementById("semaine-liste");
+    const apres = document.getElementById("semaine-apres");
+    if (jour >= "2026-12-21") {
+      etiquette.textContent = "Séances terminées";
+      titre.textContent = "Le projet continue";
+      liste.innerHTML = '<li><b>Projet</b><a href="projet/">à rendre au plus tard le dim. 3/01/2027, 23 h 59</a></li>';
+      apres.innerHTML = 'Avancement des équipes : <a href="grand-tableau/">Grand Tableau</a>.';
+      return;
+    }
+    let courante = semaines[0];
+    for (const s of semaines) if (jour >= s.debut) courante = s;
+    if (jour < semaines[0].debut) etiquette.textContent = "Bientôt";
+    titre.textContent = courante.titre;
+    liste.replaceChildren(...courante.items.map(([s, lien, texte]) => {
+      const li = document.createElement("li");
+      const b = document.createElement("b"); b.textContent = s;
+      const a = document.createElement("a"); a.href = lien; a.textContent = texte;
+      li.append(b, a); return li;
+    }));
+    document.querySelectorAll('tr[data-debut="' + courante.debut + '"]').forEach(tr => tr.classList.add("courante"));
+  })();
+</script>
 </body>
 </html>
