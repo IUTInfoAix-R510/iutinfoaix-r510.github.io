@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R5.Real.10 · Nouveaux paradigmes de base de données</title>
+<meta name="description" content="Page d'accueil de la ressource R5.Real.10 du BUT Informatique (IUT d'Aix-Marseille) : syllabus, points cours, énoncés des TP, projet.">
+<style>
+  :root {
+    --vert-mongo: #00684a; --vert: #13aa52; --bleu: #4a90d9; --bleu-fonce: #2f6db0;
+    --orange: #e8a838; --orange-fonce: #9a6400; --violet: #8e44ad; --nuit: #2c3e50; --gris: #5c6c75;
+    --pastel-vert: #e3f4ee; --pastel-bleu: #eaf2fb; --pastel-orange: #fff8e1; --pastel-violet: #ede5f7;
+    --pastel-gris: #f0f4f8; --filet: #d9e1e8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--nuit);
+         background: var(--pastel-gris); line-height: 1.5; }
+  a { color: var(--bleu-fonce); }
+  a:hover { color: var(--vert-mongo); }
+  header { background: var(--nuit); color: #fff; padding: 2.2rem 1.25rem 2rem; }
+  header .contenu { max-width: 68rem; margin: 0 auto; }
+  header p { margin: .2rem 0; color: #cfd8dc; }
+  header h1 { margin: .4rem 0 .6rem; font-size: clamp(1.5rem, 3.5vw, 2.2rem); line-height: 1.2; }
+  header .code { display: inline-block; background: var(--vert); color: #fff; font-weight: 700; padding: .1rem .55rem;
+                 border-radius: .3rem; font-size: .9rem; letter-spacing: .02em; }
+  main { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+  h2 { font-size: 1.3rem; margin: 2.2rem 0 .8rem; padding-bottom: .3rem; border-bottom: 3px solid var(--vert-mongo); }
+  .acces { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: .9rem; }
+  .carte { background: #fff; border: 1px solid var(--filet); border-left: 5px solid var(--c, var(--bleu));
+           border-radius: .5rem; padding: .9rem 1rem; text-decoration: none; color: inherit; display: block; }
+  a.carte:hover { box-shadow: 0 2px 10px rgba(44, 62, 80, .15); color: inherit; }
+  a.carte:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+  .carte strong { display: block; font-size: 1.05rem; margin-bottom: .2rem; }
+  .carte span { color: var(--gris); font-size: .92rem; }
+  .tableau { overflow-x: auto; background: #fff; border: 1px solid var(--filet); border-radius: .5rem; }
+  table { border-collapse: collapse; width: 100%; min-width: 50rem; font-size: .94rem; }
+  td.date { white-space: nowrap; }
+  th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--filet); vertical-align: top; }
+  th { background: var(--pastel-vert); color: var(--vert-mongo); font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.sem { white-space: nowrap; color: var(--gris); }
+  td.seance { font-weight: 700; white-space: nowrap; }
+  .etiquette { display: inline-block; font-size: .78rem; font-weight: 700; padding: .05rem .45rem; border-radius: .25rem;
+               margin-right: .3rem; }
+  .mongo { background: var(--pastel-vert); color: var(--vert-mongo); }
+  .neo4j { background: var(--pastel-bleu); color: var(--bleu-fonce); }
+  .projet { background: var(--pastel-violet); color: var(--violet); }
+  .liens a { white-space: nowrap; }
+  .liens a + a::before { content: "·"; color: var(--gris); margin: 0 .4rem; display: inline-block; }
+  .note { background: var(--pastel-orange); border-left: 5px solid var(--orange); border-radius: .5rem;
+          padding: .8rem 1rem; margin: 1rem 0; }
+  .note strong { color: var(--orange-fonce); }
+  ul.sobre { padding-left: 1.2rem; margin: .4rem 0; }
+  ul.sobre li { margin: .25rem 0; }
+  footer { border-top: 1px solid var(--filet); color: var(--gris); font-size: .88rem; padding: 1.2rem 1.25rem 2rem;
+           max-width: 68rem; margin: 0 auto; }
+</style>
+</head>
+<body>
+<header>
+  <div class="contenu">
+    <p><span class="code">R5.Real.10</span> &nbsp;BUT Informatique · 3<sup>e</sup> année · IUT d'Aix-Marseille · 2026-2027</p>
+    <h1>Nouveaux paradigmes de base de données</h1>
+    <p>Modèle document avec MongoDB, modèle graphe avec Neo4j, puis un projet d'application Java en équipe.
+       Tout ce qu'il faut pour suivre le module est accessible depuis cette page.</p>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="t-acces">
+    <h2 id="t-acces">Accès rapide</h2>
+    <div class="acces">
+      <a class="carte" style="--c: var(--vert-mongo)" href="https://github.com/IUTInfoAix-R510/syllabus">
+        <strong>📘 Syllabus</strong><span>Calendrier, évaluation, règles, liens d'acceptation des TP et du projet</span></a>
+      <a class="carte" style="--c: var(--bleu)" href="cours/">
+        <strong>🎓 Points cours</strong><span>Les diapositives de début de séance, en HTML et en PDF</span></a>
+      <a class="carte" style="--c: var(--violet)" href="projet/">
+        <strong>🧭 Énoncé du projet</strong><span>Carte des quêtes, missions, guides</span></a>
+      <a class="carte" style="--c: var(--orange)" href="grand-tableau/">
+        <strong>📊 Grand Tableau</strong><span>Avancement des équipes du projet, mis à jour chaque jour</span></a>
+      <a class="carte" style="--c: var(--nuit)" href="https://classroom50.org/">
+        <strong>🏫 Classroom 50</strong><span>Vos devoirs (classe <code>r510</code> de <code>IUTInfoAix-R510-2026</code>)</span></a>
+      <a class="carte" style="--c: var(--gris)" href="https://github.com/codespaces">
+        <strong>💻 Mes codespaces</strong><span>Rouvrir l'environnement de travail d'un TP ou du projet</span></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-travaux">
+    <h2 id="t-travaux">Séances et travaux</h2>
+    <p>Huit séances de 4 h, du 23 novembre au 17 décembre 2026. Les jours et horaires de chaque groupe sont dans ADE.</p>
+    <div class="tableau">
+      <table>
+        <thead>
+          <tr><th scope="col">Semaine</th><th scope="col">Séance</th><th scope="col">Contenu</th><th scope="col">Liens</th><th scope="col">Date limite</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="sem" rowspan="2">23/11</td><td class="seance">S1</td>
+            <td rowspan="2"><span class="etiquette mongo">TP1</span>MongoDB : documents, CRUD, documents imbriqués, initiation à l'agrégation</td>
+            <td class="liens" rowspan="2"><a href="tp1/">Énoncé</a><a href="cours/s1-ressource-et-mongodb.html">Cours S1</a><a href="cours/s2-imbrication-tableaux-agregation.html">Cours S2</a><a href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp1/accept">Accepter</a></td>
+            <td class="date" rowspan="2">mer. 9/12, 8 h</td>
+          </tr>
+          <tr><td class="seance">S2</td></tr>
+          <tr>
+            <td class="sem" rowspan="2">30/11</td><td class="seance">S3</td>
+            <td><span class="etiquette mongo">TP2</span>MongoDB : requêtes avancées, pipeline d'agrégation, index, géospatial, pilote Java</td>
+            <td class="liens"><a href="tp2/">Énoncé</a><a href="cours/s3-requetes-avancees-agregation-index.html">Cours S3</a><a href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp2/accept">Accepter</a></td>
+            <td class="date">dim. 13/12, 23 h 59</td>
+          </tr>
+          <tr>
+            <td class="seance">S4</td>
+            <td><span class="etiquette mongo">TP3</span>MongoDB : modéliser à partir des requêtes, patterns de conception, séries temporelles, validation</td>
+            <td class="liens"><a href="tp3/">Énoncé</a><a href="cours/s4-modelisation-patterns.html">Cours S4</a><a href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp3/accept">Accepter</a></td>
+            <td class="date">dim. 20/12, 23 h 59</td>
+          </tr>
+          <tr>
+            <td class="sem" rowspan="2">7/12</td><td class="seance">S5</td>
+            <td><span class="etiquette neo4j">TP4</span>Neo4j : du relationnel au graphe, Cypher, chemins, recommandation</td>
+            <td class="liens"><a href="tp4/">Énoncé</a><a href="cours/s5-graphe-neo4j-cypher.html">Cours S5</a><a href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/tp4/accept">Accepter</a></td>
+            <td class="date">dim. 20/12, 23 h 59</td>
+          </tr>
+          <tr>
+            <td class="seance">S6</td>
+            <td rowspan="3"><span class="etiquette projet">Projet</span>Application en équipe : Java, Javalin, MongoDB, outils MCP ; bonus Neo4j. S6 : lancement ; S7 : point d'étape ; S8 : questions individuelles</td>
+            <td class="liens" rowspan="3"><a href="projet/">Énoncé</a><a href="cours/s6-lancement-projet.html">Cours S6</a><a href="cours/s7-point-etape-projet.html">Cours S7</a><a href="cours/s8-questions-individuelles.html">Cours S8</a><a href="grand-tableau/">Grand Tableau</a><a href="https://classroom50.org/IUTInfoAix-R510-2026/r510/assignments/projet/accept">Accepter</a></td>
+            <td class="date" rowspan="3">dim. 3/01/2027, 23 h 59</td>
+          </tr>
+          <tr><td class="sem" rowspan="2">14/12</td><td class="seance">S7</td></tr>
+          <tr><td class="seance">S8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Projet : formez votre équipe.</strong> Trois personnes, exceptionnellement quatre, toutes du même groupe.
+      Un membre ouvre le lien « Accepter » du projet et crée l'équipe (<em>Create group</em>) ; les autres la rejoignent
+      depuis le même lien (<em>Join a group</em>). Le détail est dans le <a href="https://github.com/IUTInfoAix-R510/syllabus#projet-s6-s8">syllabus</a>.
+    </div>
+  </section>
+
+  <section aria-labelledby="t-travailler">
+    <h2 id="t-travailler">Travailler et rendre</h2>
+    <ul class="sobre">
+      <li>Chaque séance commence par l'énoncé en ligne du TP : il explique comment accepter le devoir et ouvrir votre codespace. Vous n'avez rien à installer.</li>
+      <li>Accepter un TP crée votre dépôt personnel privé dans l'organisation <a href="https://github.com/IUTInfoAix-R510-2026">IUTInfoAix-R510-2026</a>. Ne le renommez jamais.</li>
+      <li>Dans le terminal du codespace : <code>r510-verifier</code> pour faire passer le correcteur automatique, <code>r510-sauver</code> pour sauvegarder sur GitHub, <code>r510-rendre</code> pour rendre.</li>
+      <li>Les modalités d'évaluation, le barème et les règles sur l'usage de l'IA sont dans le <a href="https://github.com/IUTInfoAix-R510/syllabus">syllabus</a>.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-equipe">
+    <h2 id="t-equipe">Équipe pédagogique</h2>
+    <ul class="sobre">
+      <li><a href="mailto:sebastien.nedjar@univ-amu.fr">Sébastien Nedjar</a> : responsable du module, groupe GA1</li>
+      <li><a href="mailto:leila.SAKLI@univ-amu.fr">Leïla Sakli Miled</a> : groupe GA2</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Sources des supports : organisation GitHub <a href="https://github.com/IUTInfoAix-R510">IUTInfoAix-R510</a>.
+  Les énoncés des TP font foi pour les consignes ; le syllabus fait foi pour l'évaluation.
+</footer>
+</body>
+</html>

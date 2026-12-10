@@ -1,0 +1,7 @@
+# Page d'accueil de R5.Real.10
+
+Source de https://iutinfoaix-r510.github.io/ : la page d'accueil du module R5.Real.10 « Nouveaux paradigmes de base de données » (BUT Informatique, IUT d'Aix-Marseille). Elle renvoie vers le syllabus, les points cours, les énoncés des TP, le projet et le Grand Tableau.
+
+Un seul fichier, `index.html`, sans dépendance ni étape de construction. Les autres sites de l'organisation restent servis à leur chemin (`/cours/`, `/tp1/`…, `/projet/`, `/grand-tableau/`, `/syllabus/`) : ne pas créer ici de dossier qui porte le nom d'un de ces dépôts.
+
+Les dates limites viennent de `r510/assignments.json` du dépôt `IUTInfoAix-R510-2026/classroom50` : les reporter ici quand elles changent.
