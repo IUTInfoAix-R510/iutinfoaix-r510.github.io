@@ -80,16 +80,16 @@
   /* Cartes des travaux */
   .travaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1.25rem; }
   .carte { border: 1px solid var(--filet); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
-  .carte .visuel { background: var(--bleu-pale); padding: .9rem 1.4rem; display: flex; justify-content: space-between;
-                   align-items: center; gap: 1rem; }
-  .carte .visuel .num { font-family: var(--titre); font-weight: 700; font-size: 2.5rem; line-height: 1; color: var(--bleu); letter-spacing: -.04em; }
+  .carte .visuel { background: var(--bleu-pale); padding: .75rem 1.4rem; display: flex; justify-content: space-between;
+                   align-items: center; gap: 1rem; min-height: 3.75rem; }
+  .carte .visuel .num { font-family: var(--titre); font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--bleu); letter-spacing: -.04em; }
   .carte .visuel .techno { font-family: var(--titre); font-weight: 600; font-size: .85rem; line-height: 1.3; color: var(--bleu-fonce); text-align: right; }
   .carte.projet .visuel { background: var(--jaune); }
   @media (min-width: 1100px) { .carte.projet { grid-column: span 2; } }
   .carte.projet .visuel .num, .carte.projet .visuel .techno { color: var(--encre); }
   .carte .corps { padding: 1.2rem 1.4rem 1.3rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
   .carte .entete { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; }
-  .carte h3 { margin: 0; font-size: 1.2rem; font-weight: 600; }
+  .carte h3 { margin: 0; font-size: 1.08rem; font-weight: 600; }
   .carte h3 a { text-decoration: none; color: var(--bleu); }
   .carte h3 a::after { content: " →"; }
   .carte h3 a:hover { text-decoration: underline; }
